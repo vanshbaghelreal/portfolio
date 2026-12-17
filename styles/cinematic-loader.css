@@ -15,7 +15,8 @@
   position: fixed;
   inset: 0;
   z-index: 10030;
-  width: 100%;
+  width: 100vw;
+  max-width: 100vw;
   height: 100dvh;
   min-height: 100svh;
   overflow: hidden;
@@ -38,6 +39,23 @@ html[data-theme="light"] .cinematic-loader {
 
 html.preloader-seen .cinematic-loader {
   display: none !important;
+}
+
+/* Keep the reserved scrollbar gutter visually part of the loader surface. */
+html:has(.cinematic-loader) {
+  background: #090909;
+}
+
+html[data-theme="light"]:has(.cinematic-loader) {
+  background: #f8f7f4;
+}
+
+html:has(.cinematic-loader[data-exit="true"]) {
+  background: #2145ff;
+}
+
+html.preloader-done:has(.cinematic-loader) {
+  background: var(--hero-bg);
 }
 
 @keyframes cinematic-failsafe {
@@ -661,6 +679,17 @@ html[data-reduced-motion="true"] .cinematic-loader .kinetic-item:not(.kinetic-it
   display: none;
 }
 
+html[data-reduced-motion="true"] .cinematic-loader .loader-monogram,
+.cinematic-loader[data-reduced="true"] .loader-monogram {
+  display: none;
+}
+
+html[data-reduced-motion="true"] .cinematic-loader .kinetic-sequence,
+.cinematic-loader[data-reduced="true"] .kinetic-sequence {
+  height: auto;
+  overflow: visible;
+}
+
 html[data-reduced-motion="true"] .cinematic-loader .kinetic-track,
 .cinematic-loader[data-reduced="true"] .kinetic-track {
   height: auto;
@@ -1076,6 +1105,15 @@ html[data-theme="light"] .route-transition {
 @media (prefers-reduced-motion: reduce) {
   html:not([data-reduced-motion="false"]) .cinematic-loader .kinetic-item:not(.kinetic-item--name) {
     display: none;
+  }
+
+  html:not([data-reduced-motion="false"]) .cinematic-loader .loader-monogram {
+    display: none;
+  }
+
+  html:not([data-reduced-motion="false"]) .cinematic-loader .kinetic-sequence {
+    height: auto;
+    overflow: visible;
   }
 
   html:not([data-reduced-motion="false"]) .cinematic-loader .kinetic-track {

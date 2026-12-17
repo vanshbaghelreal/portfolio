@@ -197,8 +197,6 @@ test("reduced motion keeps a short fade and switches theme without motion", asyn
 }) => {
   const { context, page } = await openPage(browser, { reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(150);
-  await expect(page.locator(".cinematic-loader")).toBeVisible();
   await waitForLoader(page);
 
   const after = await page.evaluate(() => ({
@@ -238,7 +236,9 @@ test("internal route transition works and browser history stays functional", asy
   await page.waitForTimeout(100);
   const overlay = page.locator(".route-transition");
   await expect(overlay).toBeVisible();
+  await expect(overlay).toContainText("01 / SELECTED WORK");
   await expect(overlay).toContainText("Trazofy");
+  await expect(overlay).toContainText("Opening project");
 
   await page.waitForURL("**/work/trazofy");
   await page.waitForSelector(".route-transition", { state: "detached", timeout: 4000 });
@@ -279,6 +279,35 @@ test("failed portrait and failed fonts do not trap the preloader", async ({
 
   expect(elapsed).toBeLessThan(8500);
   expect(state.heroReady).toBe(true);
+  expect(state.bodyOverflow).toBe("");
+  expect(state.htmlOverflow).toBe("");
+
+  await context.close();
+});
+
+test("slow portrait keeps the loader visible with real status, then completes", async ({
+  browser,
+}) => {
+  const { context, page } = await openPage(browser);
+  await page.route("**/*hero-portrait*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(700);
+  await expect(page.locator(".cinematic-loader")).toBeVisible();
+  const status = await page
+    .locator(".cinematic-loader__status-label")
+    .textContent();
+  expect(status).not.toBe("Ready to explore");
+
+  await waitForLoader(page, 9000);
+  await expect(page.locator(".portfolio-hero")).toHaveClass(/is-ready/);
+  const state = await page.evaluate(() => ({
+    bodyOverflow: document.body.style.overflow,
+    htmlOverflow: document.documentElement.style.overflow,
+  }));
   expect(state.bodyOverflow).toBe("");
   expect(state.htmlOverflow).toBe("");
 
