@@ -27,8 +27,13 @@ export function WebsitePreloader() {
 
   const readiness = useInitialReadiness(visible);
   const progress = useLoadingProgress(readiness.progress);
-  const label =
-    readiness.ready || progress >= 100 ? "Ready to explore" : readiness.label;
+  const awaitingIntro = readiness.ready && !introDone;
+  const displayProgress = awaitingIntro ? Math.min(95, progress) : progress;
+  const label = awaitingIntro
+    ? "Preparing experience"
+    : readiness.ready || progress >= 100
+      ? "Ready to explore"
+      : readiness.label;
 
   const handleIntroComplete = useCallback(() => setIntroDone(true), []);
 
@@ -201,7 +206,7 @@ export function WebsitePreloader() {
               reduced={reducedMotion}
               onIntroComplete={handleIntroComplete}
             />
-            <LoadingProgress progress={progress} label={label} />
+            <LoadingProgress progress={displayProgress} label={label} />
           </div>
         </div>
       </div>

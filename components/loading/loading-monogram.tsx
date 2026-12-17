@@ -40,11 +40,17 @@ export function LoadingMonogram({
         if (cancelled) return;
 
         const ctx = gsap.context(() => {
-          gsap.set(vGroupRef.current, { yPercent: 118 });
-          gsap.set(bGroupRef.current, { xPercent: -122 });
-          gsap.set(dotRef.current, { scale: 0, svgOrigin: "284 44" });
+          gsap.set(vGroupRef.current, { x: 0, y: 0, yPercent: 118 });
+          gsap.set(bGroupRef.current, { x: 0, y: 0, xPercent: -122 });
+          gsap.set(dotRef.current, {
+            x: 0,
+            y: 0,
+            scale: 0,
+            opacity: 0,
+            svgOrigin: "284 44",
+          });
           gsap.set(orbitRef.current, { strokeDashoffset: 1 });
-          gsap.set(supportRef.current, { opacity: 0, y: 14 });
+          gsap.set(supportRef.current, { x: 0, opacity: 0, y: 14 });
 
           gsap
             .timeline({
@@ -53,17 +59,22 @@ export function LoadingMonogram({
             })
             .to(
               vGroupRef.current,
-              { yPercent: 0, duration: 0.5, ease: "power4.out" },
+              { x: 0, y: 0, yPercent: 0, duration: 0.5, ease: "power4.out" },
               0,
             )
             .to(
               bGroupRef.current,
-              { xPercent: 0, duration: 0.5, ease: "power4.out" },
+              { x: 0, y: 0, xPercent: 0, duration: 0.5, ease: "power4.out" },
               0.12,
             )
             .to(
               dotRef.current,
-              { scale: 1, duration: 0.48, ease: "back.out(2.2)" },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.48,
+                ease: "back.out(2.2)",
+              },
               0.36,
             )
             .to(

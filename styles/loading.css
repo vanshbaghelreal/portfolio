@@ -277,9 +277,7 @@ html.js .loading-monogram__letter-group--b {
 }
 
 html.js .loading-monogram__dot {
-  transform: scale(0);
-  transform-box: fill-box;
-  transform-origin: center;
+  opacity: 0;
 }
 
 html.js .loading-monogram__orbit {
