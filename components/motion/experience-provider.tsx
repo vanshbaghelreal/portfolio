@@ -42,7 +42,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       window.clearTimeout(revealTimer);
       revealTimer = window.setTimeout(
         () => setPhase("ready"),
-        reducedMotion ? 280 : 900,
+        reducedMotion ? 140 : 400,
       );
     };
 

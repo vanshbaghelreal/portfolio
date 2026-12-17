@@ -10,12 +10,14 @@ import "./globals.css";
 import "@/styles/hero.css";
 import "@/styles/navigation.css";
 import "@/styles/loading.css";
+import "@/styles/cinematic-loader.css";
 import "@/styles/theme-transitions.css";
 import "@/styles/motion.css";
 import { profile } from "@/content/profile";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeTransition } from "@/components/theme/theme-transition";
-import { WebsitePreloader } from "@/components/loading/website-preloader";
+import { CinematicPreloader } from "@/components/loading/cinematic-preloader";
+import { LoadingProvider } from "@/components/loading/loading-provider";
 import { RouteTransition } from "@/components/loading/route-transition";
 import { ExperienceProvider } from "@/components/motion/experience-provider";
 import { MotionCoordinator } from "@/components/motion/motion-coordinator";
@@ -128,7 +130,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const initScript = `(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('vb-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}r.dataset.theme=t;}catch(e){r.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}try{var m=localStorage.getItem('vb-motion');var reduce=m!==null?m==='true':window.matchMedia('(prefers-reduced-motion: reduce)').matches;r.dataset.reducedMotion=String(reduce);}catch(e){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r.dataset.reducedMotion)r.dataset.reducedMotion=String(reduce);}r.dataset.experience='loading';})();`;
+const initScript = `(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('vb-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}r.dataset.theme=t;}catch(e){r.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}try{var m=localStorage.getItem('vb-motion');var reduce=m!==null?m==='true':window.matchMedia('(prefers-reduced-motion: reduce)').matches;r.dataset.reducedMotion=String(reduce);}catch(e){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r.dataset.reducedMotion)r.dataset.reducedMotion=String(reduce);}try{r.dataset.intro=localStorage.getItem('vb-intro-seen')==='4'?'short':'full';}catch(e){r.dataset.intro='full';}r.dataset.experience='loading';})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -168,7 +170,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <noscript>
-          <style>{`.preloader{display:none!important}`}</style>
+          <style>{`.preloader,.website-preloader,.cinematic-loader{display:none!important}`}</style>
         </noscript>
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -176,18 +178,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <ThemeProvider>
           <ExperienceProvider>
-            <WebsitePreloader />
-            <CustomCursor />
-            <Navbar />
-            <PageTransition>{children}</PageTransition>
-            <Footer />
-            <CommandPalette />
-            <RouteTransition />
-            <ThemeTransition />
-            <MotionCoordinator />
-            <SmoothScroll />
-            <HashScroller />
-            <div className="grain" aria-hidden="true" />
+            <LoadingProvider>
+              <CinematicPreloader />
+              <CustomCursor />
+              <Navbar />
+              <PageTransition>{children}</PageTransition>
+              <Footer />
+              <CommandPalette />
+              <RouteTransition />
+              <ThemeTransition />
+              <MotionCoordinator />
+              <SmoothScroll />
+              <HashScroller />
+              <div className="grain" aria-hidden="true" />
+            </LoadingProvider>
           </ExperienceProvider>
         </ThemeProvider>
 

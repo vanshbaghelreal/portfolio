@@ -15,9 +15,10 @@ type PendingRoute = {
   startedAt: number;
 };
 
-const MIN_VISIBLE_MS = 160;
+const MIN_VISIBLE_MS = 0;
 const EXIT_CLEAR_MS = 360;
 const NAVIGATION_FALLBACK_MS = 3200;
+const HISTORY_COVER_MS = 60;
 
 function pathnameOf(url: URL) {
   return url.pathname.replace(/\/+$/, "") || "/";
@@ -138,7 +139,7 @@ export function RouteTransition() {
       setOverlay({ meta, phase: "enter", key: startedAt });
       exitTimerRef.current = window.setTimeout(() => {
         finish(meta);
-      }, 160);
+      }, HISTORY_COVER_MS);
     }
   }, [finish, pathname]);
 

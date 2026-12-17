@@ -445,12 +445,12 @@
 
 html.js .site-nav:not(.is-ready) [data-nav-reveal] {
   opacity: 0;
-  animation: nav-failsafe-show 0s linear 3s forwards;
+  animation: nav-failsafe-show 0s linear 6.6s forwards;
 }
 
 html.js .site-nav:not(.is-ready) [data-nav-reveal="logo"] {
   transform: translateY(115%);
-  animation: nav-failsafe-logo 0s linear 3s forwards;
+  animation: nav-failsafe-logo 0s linear 6.6s forwards;
 }
 
 @keyframes nav-failsafe-show {

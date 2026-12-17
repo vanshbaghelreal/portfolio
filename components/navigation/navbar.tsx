@@ -139,6 +139,10 @@ export function Navbar() {
         if (cancelled) return;
 
         const ctx = gsap.context(() => {
+          const inner = nav.querySelector<HTMLElement>(".site-nav__inner");
+          if (inner) {
+            gsap.set(inner, { clipPath: "inset(0% 0% 100% 0%)" });
+          }
           gsap.set("[data-nav-reveal='logo']", { y: 0, yPercent: 115 });
           gsap.set(
             "[data-nav-reveal='link'], [data-nav-reveal='search'], [data-nav-reveal='theme'], [data-nav-reveal='menu']",
@@ -156,10 +160,22 @@ export function Navbar() {
             defaults: { ease: "power3.out" },
           });
 
+          if (inner) {
+            tl.to(
+              inner,
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 0.72,
+                ease: "power4.out",
+              },
+              0,
+            );
+          }
+
           tl.to(
             "[data-nav-reveal='logo']",
             { y: 0, yPercent: 0, duration: 0.5, ease: "power4.out" },
-            0,
+            0.06,
           )
             .to(
               "[data-nav-reveal='link']",
@@ -169,17 +185,17 @@ export function Navbar() {
                 duration: 0.5,
                 stagger: 0.055,
               },
-              0.1,
+              0.14,
             )
             .to(
               "[data-nav-reveal='search']",
               { opacity: 1, y: 0, duration: 0.45 },
-              0.2,
+              0.24,
             )
             .to(
               "[data-nav-reveal='theme'], [data-nav-reveal='menu']",
               { opacity: 1, y: 0, duration: 0.45 },
-              0.24,
+              0.28,
             )
             .to(
               "[data-nav-reveal='contact']",
@@ -189,7 +205,7 @@ export function Navbar() {
                 scale: 1,
                 duration: 0.5,
               },
-              0.36,
+              0.4,
             );
 
           cleanup = () => ctx.revert();
@@ -214,7 +230,7 @@ export function Navbar() {
         onPreloaderComplete,
         { once: true },
       );
-      startedTimer = window.setTimeout(() => start(), 3500);
+      startedTimer = window.setTimeout(() => start(), 5600);
     }
 
     return () => {

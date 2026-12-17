@@ -599,6 +599,11 @@
 .hero-stamp__ring {
   transform-origin: 80px 80px;
   animation: hero-stamp-spin 24s linear infinite;
+  animation-play-state: paused;
+}
+
+.portfolio-hero.is-ready .hero-stamp__ring {
+  animation-play-state: running;
 }
 
 .hero-stamp:hover .hero-stamp__ring {
@@ -671,6 +676,10 @@ html.js .portfolio-hero:not(.is-ready) [data-hero-reveal] {
   opacity: 0;
 }
 
+html.js .portfolio-hero:not(.is-ready) .hero-orbitals {
+  opacity: 0;
+}
+
 html.js .portfolio-hero:not(.is-ready) .split-name__word--first .split-name__inner {
   transform: translateX(-110%);
 }
@@ -684,15 +693,15 @@ html.js .portfolio-hero:not(.is-ready) .hero-underline__path {
 }
 
 html.js .portfolio-hero:not(.is-ready) [data-hero-reveal] {
-  animation: hero-failsafe-show 0s linear 3s forwards;
+  animation: hero-failsafe-show 0s linear 6.6s forwards;
 }
 
 html.js .portfolio-hero:not(.is-ready) .split-name__inner {
-  animation: hero-failsafe-name 0s linear 3s forwards;
+  animation: hero-failsafe-name 0s linear 6.6s forwards;
 }
 
 html.js .portfolio-hero:not(.is-ready) .hero-underline__path {
-  animation: hero-failsafe-underline 0s linear 3s forwards;
+  animation: hero-failsafe-underline 0s linear 6.6s forwards;
 }
 
 @keyframes hero-failsafe-show {

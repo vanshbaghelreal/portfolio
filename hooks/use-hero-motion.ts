@@ -31,6 +31,7 @@ export function useHeroMotion(heroRef: RefObject<HTMLElement | null>) {
         let cleanupMatchMedia: (() => void) | null = null;
 
         const ctx = gsap.context(() => {
+          gsap.set(".hero-orbitals", { opacity: 0 });
           gsap.set("[data-hero-reveal='meta-top']", { opacity: 0, y: 10 });
           gsap.set("[data-hero-reveal='statement']", { opacity: 0, y: 24 });
           gsap.set(".split-name__inner", {
@@ -50,10 +51,15 @@ export function useHeroMotion(heroRef: RefObject<HTMLElement | null>) {
           });
 
           tl.to(
-            "[data-hero-reveal='meta-top']",
-            { opacity: 1, y: 0, duration: 0.7 },
-            0.1,
+            ".hero-orbitals",
+            { opacity: 0.75, duration: 1.2, ease: "power2.out" },
+            0.3,
           )
+            .to(
+              "[data-hero-reveal='meta-top']",
+              { opacity: 1, y: 0, duration: 0.7 },
+              0.1,
+            )
             .to(
               "[data-hero-reveal='statement']",
               { opacity: 1, y: 0, duration: 0.9 },
@@ -209,7 +215,7 @@ export function useHeroMotion(heroRef: RefObject<HTMLElement | null>) {
         onPreloaderComplete,
         { once: true },
       );
-      startTimer = window.setTimeout(() => start(), 3500);
+      startTimer = window.setTimeout(() => start(), 5600);
     }
 
     return () => {

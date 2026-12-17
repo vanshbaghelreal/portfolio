@@ -25,20 +25,30 @@ async function openPage(browser: Browser, options: OpenOptions = {}) {
 }
 
 async function waitForLoader(page: import("@playwright/test").Page, timeout = 9000) {
-  await page.waitForSelector(".website-preloader", {
+  await page.waitForSelector(".cinematic-loader", {
     state: "detached",
     timeout,
   });
 }
 
-test("first visit shows the preloader, then hands off to hero and navbar", async ({
+test("first visit plays the cinematic preloader, then hands off to hero and navbar", async ({
   browser,
 }) => {
   const { context, page } = await openPage(browser);
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".website-preloader")).toBeVisible();
-  await expect(page.locator(".loading-progress__number")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toHaveAttribute("data-mode", "full");
+  await expect(page.locator(".rolling-counter")).toBeVisible();
+  await expect(page.locator(".rolling-counter__digit")).toHaveCount(3);
+  await expect(page.locator(".cinematic-loader__tagline")).toContainText(
+    "Curiosity into Creation",
+  );
+  await expect(page.locator(".loader-monogram")).toBeAttached();
+  await expect(page.locator(".kinetic-item--name")).toBeAttached();
+  await expect(page.locator(".cinematic-loader__marquee")).toBeAttached();
+  await expect(page.locator(".loading-orbit")).toBeAttached();
+
   await waitForLoader(page);
   await expect(page.locator(".portfolio-hero")).toHaveClass(/is-ready/);
   await expect(page.locator(".site-nav")).toHaveClass(/is-ready/);
@@ -48,6 +58,7 @@ test("first visit shows the preloader, then hands off to hero and navbar", async
     bodyOverflow: document.body.style.overflow,
     htmlOverflow: document.documentElement.style.overflow,
     preloaderSeenClass: document.documentElement.classList.contains("preloader-seen"),
+    introSeen: localStorage.getItem("vb-intro-seen"),
     horizontalOverflow:
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
   }));
@@ -56,19 +67,28 @@ test("first visit shows the preloader, then hands off to hero and navbar", async
   expect(state.bodyOverflow).toBe("");
   expect(state.htmlOverflow).toBe("");
   expect(state.preloaderSeenClass).toBe(true);
+  expect(state.introSeen).toBe("4");
   expect(state.horizontalOverflow).toBe(false);
 
   await context.close();
 });
 
-test("every refresh shows the full preloader again", async ({ browser }) => {
+test("returning visit uses the shortened preloader and still hands off cleanly", async ({
+  browser,
+}) => {
   const { context, page } = await openPage(browser);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await waitForLoader(page);
-  await expect(page.locator(".website-preloader")).toHaveCount(0);
+  await expect(page.locator(".cinematic-loader")).toHaveCount(0);
+
+  const stored = await page.evaluate(() => localStorage.getItem("vb-intro-seen"));
+  expect(stored).toBe("4");
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".website-preloader")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toHaveAttribute("data-mode", "short");
+  await expect(page.locator(".rolling-counter")).toBeVisible();
+
   const seenEarly = await page.evaluate(() =>
     document.documentElement.classList.contains("preloader-seen"),
   );
@@ -77,6 +97,14 @@ test("every refresh shows the full preloader again", async ({ browser }) => {
   await waitForLoader(page);
   await expect(page.locator(".portfolio-hero")).toHaveClass(/is-ready/);
   await expect(page.locator(".site-nav")).toHaveClass(/is-ready/);
+
+  const state = await page.evaluate(() => ({
+    bodyOverflow: document.body.style.overflow,
+    horizontalOverflow:
+      document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  }));
+  expect(state.bodyOverflow).toBe("");
+  expect(state.horizontalOverflow).toBe(false);
 
   await context.close();
 });
@@ -170,7 +198,7 @@ test("reduced motion keeps a short fade and switches theme without motion", asyn
   const { context, page } = await openPage(browser, { reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(150);
-  await expect(page.locator(".website-preloader")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toBeVisible();
   await waitForLoader(page);
 
   const after = await page.evaluate(() => ({
@@ -300,7 +328,13 @@ test("mobile preloader, theme switch, and menu have no overflow and restore focu
     viewport: { width: 390, height: 844 },
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".website-preloader")).toBeVisible();
+  await expect(page.locator(".cinematic-loader")).toBeVisible();
+  const loadingOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth + 1,
+  );
+  expect(loadingOverflow).toBe(false);
   await waitForLoader(page);
   await page.waitForTimeout(900);
 

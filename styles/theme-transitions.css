@@ -61,7 +61,7 @@ html.theme-fallback body *::after {
   display: block;
   width: calc(var(--wave-radius) * 2);
   height: calc(var(--wave-radius) * 2);
-  border: 1px solid color-mix(in srgb, var(--hero-accent) 62%, transparent);
+  border: 1px solid color-mix(in srgb, #2145ff 62%, transparent);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;

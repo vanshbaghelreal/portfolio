@@ -9,11 +9,11 @@ export type InitialReadiness = {
 };
 
 const MILESTONES = {
-  app: 10,
-  fonts: 20,
-  portrait: 30,
-  animation: 15,
-  window: 10,
+  app: 12,
+  fonts: 28,
+  portrait: 28,
+  animation: 14,
+  window: 18,
 } as const;
 
 type MilestoneKey = keyof typeof MILESTONES;
@@ -102,12 +102,13 @@ function waitForAnimationRuntime() {
 }
 
 /**
- * Tracks real initialization milestones for the first screen.
- * Progress is monotonic and bounded by a fail-safe so the loader can not trap
- * a visitor. It is initialization progress, not byte-level network progress.
+ * Tracks real initialization milestones: application readiness, critical
+ * typography, the hero portrait and the animation runtime. Progress is
+ * monotonic and bounded by a fail-safe. It is initialization progress, not
+ * byte-level download progress.
  */
 export function useInitialReadiness(enabled = true): InitialReadiness {
-  const [progress, setProgress] = useState(6);
+  const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
   const reachedRef = useRef<Record<MilestoneKey, boolean>>({
     app: false,

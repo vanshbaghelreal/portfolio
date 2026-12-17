@@ -1,3 +1,1 @@
-"use client";
-
-export { WebsitePreloader as Preloader } from "@/components/loading/website-preloader";
+export { CinematicPreloader as Preloader } from "@/components/loading/cinematic-preloader";
